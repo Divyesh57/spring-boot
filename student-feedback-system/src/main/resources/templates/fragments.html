@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="site-header" th:fragment="header">
+    <div class="nav-shell">
+        <a class="brand" th:href="@{/}">
+            <span class="brand-mark">SF</span>
+            <span>Student Feedback<span class="brand-light">System</span></span>
+        </a>
+        <nav class="main-nav">
+            <a th:href="@{/}" class="nav-link">Dashboard</a>
+            <a th:href="@{/feedback}" class="nav-link">Feedback records</a>
+            <a th:href="@{/feedback/new}" class="button button-small">Give feedback <span aria-hidden="true">＋</span></a>
+        </nav>
+    </div>
+</header>
+<div class="flash-message" th:fragment="flash" th:if="${successMessage}" th:text="${successMessage}"></div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Feedback details | Student Feedback System</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+<main class="detail-shell">
+    <div th:replace="~{fragments :: flash}"></div>
+    <a class="back-link" th:href="@{/feedback}">← Back to feedback records</a>
+    <section class="detail-heading"><div><p class="eyebrow">FEEDBACK DETAILS</p><h1 th:text="${feedback.courseName}">Course name</h1><p class="section-description"><span th:text="${feedback.courseCode}">CODE</span> · <span th:text="${feedback.semester}">Semester</span></p></div><span class="rating-large">★ <span th:text="${feedback.overallRating}">5</span><small>/5</small></span></section>
+    <section class="detail-card">
+        <div class="detail-section"><h2>Student information</h2><div class="detail-grid"><div><span class="detail-label">Student name</span><strong th:text="${feedback.studentName}">Student</strong></div><div><span class="detail-label">Email address</span><strong th:text="${feedback.studentEmail}">Email</strong></div><div><span class="detail-label">Department</span><strong th:text="${feedback.department}">Department</strong></div><div><span class="detail-label">Submitted on</span><strong th:text="${#temporals.format(feedback.submittedAt, 'dd MMM yyyy, hh:mm a')}">Date</strong></div></div></div>
+        <div class="detail-section"><h2>Course and faculty</h2><div class="detail-grid"><div><span class="detail-label">Course</span><strong th:text="${feedback.courseCode + ' — ' + feedback.courseName}">Course</strong></div><div><span class="detail-label">Faculty member</span><strong th:text="${feedback.facultyName}">Faculty</strong></div></div></div>
+        <div class="detail-section"><h2>Rating breakdown</h2><div class="rating-breakdown"><div><span>Teaching quality</span><strong th:text="${feedback.teachingQuality} + ' / 5'">5 / 5</strong></div><div><span>Course content</span><strong th:text="${feedback.courseContent} + ' / 5'">5 / 5</strong></div><div><span>Faculty communication</span><strong th:text="${feedback.communication} + ' / 5'">5 / 5</strong></div><div><span>Overall rating</span><strong th:text="${feedback.overallRating} + ' / 5'">5 / 5</strong></div></div></div>
+        <div class="detail-section"><h2>Additional comments</h2><p class="comment-content" th:text="${#strings.isEmpty(feedback.comments) ? 'No additional comments provided.' : feedback.comments}">Comments</p></div>
+        <div class="detail-actions"><a class="button button-ghost" th:href="@{/feedback/{id}/edit(id=${feedback.id})}">Edit record</a><form th:action="@{/feedback/{id}/delete(id=${feedback.id})}" method="post" onsubmit="return confirm('Delete this feedback record?');"><button class="button button-danger" type="submit">Delete record</button></form></div>
+    </section>
+</main>
+</body>
+</html>

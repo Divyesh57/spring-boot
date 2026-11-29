@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback records | Student Feedback System</title><link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+<main class="page-shell">
+    <div th:replace="~{fragments :: flash}"></div>
+    <section class="list-heading"><div><a class="back-link" th:href="@{/}">← Dashboard</a><p class="eyebrow">FEEDBACK LIBRARY</p><h1>Feedback records</h1><p class="section-description">Browse and search submitted student feedback.</p></div><a class="button" th:href="@{/feedback/new}">＋ New feedback</a></section>
+    <form class="search-bar" th:action="@{/feedback}" method="get">
+        <div class="search-input"><span>⌕</span><input type="search" name="keyword" th:value="${keyword}" placeholder="Search student, faculty or course..."></div>
+        <input class="course-filter" type="text" name="courseCode" th:value="${courseCode}" placeholder="Course code">
+        <button class="button button-small" type="submit">Search</button>
+        <a class="clear-link" th:href="@{/feedback}">Clear</a>
+    </form>
+    <section class="table-card" th:if="${!feedbackList.isEmpty()}">
+        <div class="table-topline"><span th:text="${feedbackList.size()} + ' record(s) found'">0 records found</span></div>
+        <div class="table-scroll"><table>
+            <thead><tr><th>Student</th><th>Course</th><th>Faculty</th><th>Ratings</th><th>Date</th><th>Actions</th></tr></thead>
+            <tbody><tr th:each="item : ${feedbackList}">
+                <td><strong th:text="${item.studentName}">Student</strong><span class="sub-cell" th:text="${item.studentEmail}">Email</span></td>
+                <td><strong th:text="${item.courseCode}">CODE</strong><span class="sub-cell" th:text="${item.courseName}">Course</span></td>
+                <td th:text="${item.facultyName}">Faculty</td>
+                <td><span class="rating-chip">★ <span th:text="${item.overallRating}">5</span>/5</span></td>
+                <td class="muted-cell" th:text="${#temporals.format(item.submittedAt, 'dd MMM yyyy')}">Date</td>
+                <td><a class="row-link" th:href="@{/feedback/{id}(id=${item.id})}">Details →</a></td>
+            </tr></tbody>
+        </table></div>
+    </section>
+    <section class="empty-state" th:if="${feedbackList.isEmpty()}"><div class="empty-icon">⌕</div><h3>No matching feedback</h3><p>Try another search term or clear the filters.</p><a class="button button-ghost" th:href="@{/feedback}">Clear filters</a></section>
+    <p class="page-footnote">Student Feedback System · Feedback records are stored in your MySQL database.</p>
+</main>
+</body>
+</html>

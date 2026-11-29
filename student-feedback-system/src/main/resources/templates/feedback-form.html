@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle} + ' | Student Feedback System'">Feedback form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+<main class="form-shell">
+    <div class="form-intro">
+        <a class="back-link" th:href="@{/}">← Back to dashboard</a>
+        <p class="eyebrow">YOUR VOICE COUNTS</p>
+        <h1 th:text="${pageTitle}">Submit feedback</h1>
+        <p>Tell us about your learning experience. Fields marked with <span class="required-mark">*</span> are required.</p>
+    </div>
+    <form class="form-card" th:object="${feedback}" th:action="${formAction}" method="post">
+        <div class="form-section-title"><span>01</span><div><h2>Student details</h2><p>Basic details for this feedback submission.</p></div></div>
+        <div class="form-grid">
+            <div class="field"><label for="studentName">Student name <span>*</span></label><input id="studentName" type="text" th:field="*{studentName}" placeholder="Enter your full name" required maxlength="100"><small class="field-error" th:errors="*{studentName}"></small></div>
+            <div class="field"><label for="studentEmail">Email address <span>*</span></label><input id="studentEmail" type="email" th:field="*{studentEmail}" placeholder="you@example.com" required maxlength="150"><small class="field-error" th:errors="*{studentEmail}"></small></div>
+            <div class="field"><label for="department">Department <span>*</span></label><input id="department" type="text" th:field="*{department}" placeholder="e.g. Computer Science" required maxlength="100"><small class="field-error" th:errors="*{department}"></small></div>
+            <div class="field"><label for="semester">Semester <span>*</span></label><input id="semester" type="text" th:field="*{semester}" placeholder="e.g. III Semester" required maxlength="30"><small class="field-error" th:errors="*{semester}"></small></div>
+        </div>
+        <div class="form-divider"></div>
+        <div class="form-section-title"><span>02</span><div><h2>Course and faculty</h2><p>Choose the subject and faculty member you are reviewing.</p></div></div>
+        <div class="form-grid">
+            <div class="field"><label for="courseCode">Course code <span>*</span></label><input id="courseCode" type="text" th:field="*{courseCode}" placeholder="e.g. CS301" required maxlength="20"><small class="field-error" th:errors="*{courseCode}"></small></div>
+            <div class="field"><label for="courseName">Course name <span>*</span></label><input id="courseName" type="text" th:field="*{courseName}" placeholder="Enter course name" required maxlength="120"><small class="field-error" th:errors="*{courseName}"></small></div>
+            <div class="field field-full"><label for="facultyName">Faculty name <span>*</span></label><input id="facultyName" type="text" th:field="*{facultyName}" placeholder="Enter faculty name" required maxlength="100"><small class="field-error" th:errors="*{facultyName}"></small></div>
+        </div>
+        <div class="form-divider"></div>
+        <div class="form-section-title"><span>03</span><div><h2>Your ratings</h2><p>Rate each area from 1 (needs improvement) to 5 (excellent).</p></div></div>
+        <div class="rating-grid">
+            <div class="field"><label for="teachingQuality">Teaching quality <span>*</span></label><select id="teachingQuality" th:field="*{teachingQuality}" required><option value="">Select rating</option><option th:each="rating : ${ratings}" th:value="${rating}" th:text="${rating} + ' / 5'"></option></select><small class="field-error" th:errors="*{teachingQuality}"></small></div>
+            <div class="field"><label for="courseContent">Course content <span>*</span></label><select id="courseContent" th:field="*{courseContent}" required><option value="">Select rating</option><option th:each="rating : ${ratings}" th:value="${rating}" th:text="${rating} + ' / 5'"></option></select><small class="field-error" th:errors="*{courseContent}"></small></div>
+            <div class="field"><label for="communication">Faculty communication <span>*</span></label><select id="communication" th:field="*{communication}" required><option value="">Select rating</option><option th:each="rating : ${ratings}" th:value="${rating}" th:text="${rating} + ' / 5'"></option></select><small class="field-error" th:errors="*{communication}"></small></div>
+            <div class="field"><label for="overallRating">Overall rating <span>*</span></label><select id="overallRating" th:field="*{overallRating}" required><option value="">Select rating</option><option th:each="rating : ${ratings}" th:value="${rating}" th:text="${rating} + ' / 5'"></option></select><small class="field-error" th:errors="*{overallRating}"></small></div>
+        </div>
+        <div class="field comments-field"><label for="comments">Additional comments</label><textarea id="comments" th:field="*{comments}" rows="4" maxlength="1000" placeholder="What did you like? What could be improved?"></textarea><small class="field-hint">Optional · Up to 1000 characters</small><small class="field-error" th:errors="*{comments}"></small></div>
+        <div class="form-actions"><a class="button button-ghost" th:href="@{/}">Cancel</a><button class="button" type="submit" th:text="${editing} ? 'Save changes' : 'Submit feedback'">Submit feedback <span aria-hidden="true">→</span></button></div>
+    </form>
+    <p class="privacy-note">Please avoid including sensitive personal information in the comments section.</p>
+</main>
+</body>
+</html>
