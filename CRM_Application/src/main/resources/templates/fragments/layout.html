@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside class="sidebar" th:fragment="sidebar">
+  <div class="brand"><span class="brand-mark">N</span><span>nexus<span class="brand-light">CRM</span></span></div>
+  <div class="workspace-label">WORKSPACE</div>
+  <nav>
+    <a th:href="@{/dashboard}" th:classappend="${page == 'dashboard'} ? 'active' : ''"><span>▦</span> Overview</a>
+    <a th:href="@{/leads}" th:classappend="${page == 'leads'} ? 'active' : ''"><span>◎</span> Leads</a>
+    <a th:href="@{/contacts}" th:classappend="${page == 'contacts'} ? 'active' : ''"><span>♙</span> Contacts</a>
+    <a th:href="@{/tasks}" th:classappend="${page == 'tasks'} ? 'active' : ''"><span>☑</span> Tasks</a>
+  </nav>
+  <div class="sidebar-bottom"><div class="avatar">DK</div><div><strong>Workspace Admin</strong><small>Administrator</small></div></div>
+</aside>
+<header class="topbar" th:fragment="topbar"><div><span class="breadcrumb">Workspace</span><span class="crumb-sep">/</span><strong th:text="${page == 'dashboard' ? 'Overview' : #strings.capitalize(page)}">Overview</strong></div><div class="top-actions"><span class="today" id="today"></span><span class="top-avatar">DK</span></div><script>document.getElementById('today').textContent=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});</script></header>
+</body></html>

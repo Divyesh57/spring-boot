@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Overview | Nexus CRM</title><link rel="stylesheet" th:href="@{/css/style.css}"></head><body>
+<div th:replace="~{fragments/layout :: sidebar}"></div><main class="main"><div th:replace="~{fragments/layout :: topbar}"></div><section class="content">
+<div class="welcome-row"><div><p class="eyebrow">YOUR BUSINESS AT A GLANCE</p><h1>Good to see you again.</h1><p class="muted">Here's what's happening with your customer relationships today.</p></div><a class="btn primary" th:href="@{/leads/new}">＋ Add new lead</a></div>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-top"><span>Total leads</span><span class="stat-icon purple">◎</span></div><div class="stat-number" th:text="${leadCount}">0</div><div class="stat-note">All prospects in your pipeline</div></div>
+<div class="stat-card"><div class="stat-top"><span>New leads</span><span class="stat-icon blue">✦</span></div><div class="stat-number" th:text="${newLeads}">0</div><div class="stat-note">Waiting for first contact</div></div>
+<div class="stat-card"><div class="stat-top"><span>Contacts</span><span class="stat-icon green">♙</span></div><div class="stat-number" th:text="${contactCount}">0</div><div class="stat-note">People in your network</div></div>
+<div class="stat-card"><div class="stat-top"><span>Open tasks</span><span class="stat-icon orange">☑</span></div><div class="stat-number" th:text="${pendingTasks}">0</div><div class="stat-note">Tasks that need attention</div></div>
+</div>
+<div class="section-heading"><div><h2>Recent leads</h2><p class="muted">The latest prospects added to your pipeline.</p></div><a class="text-link" th:href="@{/leads}">View all leads →</a></div>
+<div class="table-card"><table><thead><tr><th>NAME</th><th>COMPANY</th><th>EMAIL</th><th>STATUS</th><th>PRIORITY</th></tr></thead><tbody><tr th:each="lead : ${recentLeads}"><td><strong th:text="${lead.name}"></strong></td><td th:text="${lead.company}"></td><td th:text="${lead.email}"></td><td><span class="pill" th:classappend="${#strings.toLowerCase(lead.status)}" th:text="${lead.status}"></span></td><td th:text="${lead.priority}"></td></tr><tr th:if="${#lists.isEmpty(recentLeads)}"><td colspan="5" class="empty">No leads yet. Add your first lead to get started.</td></tr></tbody></table></div>
+<div class="quick-grid"><a class="quick-card" th:href="@{/contacts/new}"><span class="quick-icon green">♙</span><span><strong>Add a contact</strong><small>Save a customer or business contact</small></span><b>→</b></a><a class="quick-card" th:href="@{/tasks/new}"><span class="quick-icon orange">☑</span><span><strong>Create a task</strong><small>Keep your next follow-up on track</small></span><b>→</b></a></div>
+</section></main></body></html>
